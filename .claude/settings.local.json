@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(openspec validate:*)"
+      "Bash(openspec validate:*)",
+      "Bash(cmd.exe /c \"gradlew.bat :app:testDebugUnitTest\")"
     ]
   }
 }
