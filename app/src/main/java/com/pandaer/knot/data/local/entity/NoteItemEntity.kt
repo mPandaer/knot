@@ -1,13 +1,22 @@
 package com.pandaer.knot.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
  * Room entity representing a note or todo item in the database.
  * Both notes and todos share the same structure for unified timeline display.
  */
-@Entity(tableName = "note_items")
+@Entity(
+    tableName = "note_items",
+    indices = [
+        Index("createdAt"),
+        Index("type"),
+        Index("status"),
+        Index("type", "status")
+    ]
+)
 data class NoteItemEntity(
     @PrimaryKey
     val id: String,

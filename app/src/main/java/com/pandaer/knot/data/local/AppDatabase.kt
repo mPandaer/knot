@@ -14,7 +14,7 @@ import com.pandaer.knot.data.local.entity.TagEntity
 @Database(
     entities = [NoteItemEntity::class, TagEntity::class],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 

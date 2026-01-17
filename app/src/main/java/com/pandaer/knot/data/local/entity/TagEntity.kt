@@ -1,13 +1,20 @@
 package com.pandaer.knot.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
  * Room entity representing a tag with metadata.
  * Stores tag color, usage count, and last used timestamp for ordering.
  */
-@Entity(tableName = "tags")
+@Entity(
+    tableName = "tags",
+    indices = [
+        Index("lastUsedAt"),
+        Index("usageCount")
+    ]
+)
 data class TagEntity(
     @PrimaryKey
     val name: String,

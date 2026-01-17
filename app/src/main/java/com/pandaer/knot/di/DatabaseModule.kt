@@ -32,13 +32,11 @@ object DatabaseModule {
     }
 
     @Provides
-    @Singleton
     fun provideNoteItemDao(database: AppDatabase): NoteItemDao {
         return database.noteItemDao()
     }
 
     @Provides
-    @Singleton
     fun provideTagDao(database: AppDatabase): TagDao {
         return database.tagDao()
     }

@@ -34,11 +34,16 @@ object NoteItemMapper {
             emptyList()
         }
 
+        val type = runCatching { ItemType.valueOf(entity.type) }
+            .getOrDefault(ItemType.NOTE)
+        val status = runCatching { ItemStatus.valueOf(entity.status) }
+            .getOrDefault(ItemStatus.ACTIVE)
+
         return NoteItem(
             id = entity.id,
             content = entity.content,
-            type = ItemType.valueOf(entity.type),
-            status = ItemStatus.valueOf(entity.status),
+            type = type,
+            status = status,
             tags = tags,
             createdAt = entity.createdAt,
             remindedAt = entity.remindedAt

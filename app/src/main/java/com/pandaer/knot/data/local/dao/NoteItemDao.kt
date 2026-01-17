@@ -46,10 +46,10 @@ interface NoteItemDao {
     @Query("SELECT * FROM note_items WHERE type = :type AND status = :status ORDER BY createdAt DESC")
     fun getByTypeAndStatusFlow(type: String, status: String): Flow<List<NoteItemEntity>>
 
-    @Query("SELECT * FROM note_items WHERE tags LIKE '%' || :tag || '%' ORDER BY createdAt DESC")
+    @Query("SELECT * FROM note_items WHERE tags LIKE '%\"' || :tag || '\"%' ORDER BY createdAt DESC")
     fun getByTagFlow(tag: String): Flow<List<NoteItemEntity>>
 
-    @Query("SELECT * FROM note_items WHERE content LIKE '%' || :query || '%' OR tags LIKE '%' || :query || '%' ORDER BY createdAt DESC")
+    @Query("SELECT * FROM note_items WHERE content LIKE '%' || :query || '%' ORDER BY createdAt DESC")
     fun searchFlow(query: String): Flow<List<NoteItemEntity>>
 
     @Query("SELECT COUNT(*) FROM note_items")
