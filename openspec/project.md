@@ -3,6 +3,10 @@
 ## Purpose
 Knot is an Android application that combines quick note-taking with todo list functionality in a unified timeline interface. The app follows an "Input First" philosophy, prioritizing immediate capture of thoughts and tasks over complex organization.
 
+
+## RoadMap
+具体的开发计划参考 ./roadmap.md
+
 ## Tech Stack
 - **Language**: Kotlin
 - **UI Framework**: Jetpack Compose with Material 3
@@ -51,12 +55,39 @@ com.pandaer.knot/
 - **Unidirectional Data Flow**: UI sends events to ViewModel, ViewModel updates state
 - **Dependency Inversion**: Domain layer defines interfaces, Data layer implements them
 
-### Testing Strategy
-- **Unit Tests**: Test use cases, ViewModels, and repositories with mocked dependencies
-- **Integration Tests**: Test repositories with in-memory Room database
-- **UI Tests**: Test critical user flows end-to-end with Espresso
-- **Test Coverage Goal**: 70% for business logic, 50% overall
-- **Test Naming**: `methodName_condition_expectedResult` format
+### Testing Strategy (TDD)
+We follow a strict **Test-Driven Development (TDD)** workflow to ensure code quality and design correctness from the start.
+
+#### TDD Workflow Steps
+1.  **Write a Failing Test (Red)**:
+    - Before writing any production code, write a unit test that defines the expected behavior.
+    - Run the test to confirm it fails (compilation error or assertion failure).
+2.  **Make it Pass (Green)**:
+    - Write the *minimum* necessary code to make the test pass.
+    - Do not worry about code quality or optimization at this stage.
+3.  **Refactor (Blue)**:
+    - Improve the code structure, readability, and performance.
+    - Remove duplication.
+    - Ensure all tests still pass after refactoring.
+
+#### Testing Levels
+- **Unit Tests (Local JVM)**:
+  - **Scope**: Domain Models, Use Cases, ViewModels, Utility classes.
+  - **Tools**: JUnit 4/5, MockK, Coroutines Test.
+  - **Convention**: Fast execution, isolated from Android framework.
+- **Integration Tests (Instrumented)**:
+  - **Scope**: Room DAOs, Repository implementations, Data Sources.
+  - **Tools**: AndroidJUnit4, Room (in-memory).
+  - **Convention**: Verify database interactions and query correctness.
+- **UI Tests (Compose)**:
+  - **Scope**: Screens, Composables, Navigation flows.
+  - **Tools**: Compose UI Test.
+  - **Convention**: Verify state rendering and user interactions.
+
+#### Naming & Standards
+- **Naming Convention**: `thingUnderTest_condition_expectedResult` (e.g., `getNotes_whenDatabaseEmpty_returnsEmptyList`).
+- **Structure**: Arrange-Act-Assert (AAA) pattern.
+- **Coverage Goal**: >80% for Domain and Data layers; >60% for Presentation layer.
 
 ### Git Workflow
 - **Branch Naming**: `feature/description`, `bugfix/description`, `refactor/description`
