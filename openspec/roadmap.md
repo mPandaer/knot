@@ -13,11 +13,11 @@
     - [x] 实现 `NoteRepository` & `TagRepository`.
     - [x] 完成 Entity 到 Domain Model 的映射 (Mappers).
 
-### Phase 2: 领域层与核心业务逻辑 (Domain & Business Logic) 🚧 [当前重点]
-**目标**：剥离 UI 与 数据，定义 App “能做什么”。纯 Kotlin 代码，不依赖 Android UI。
-- [ ] **2.1 笔记核心逻辑**
-    - [ ] 实现 `CreateNoteUseCase` (处理创建时间、默认状态).
-    - [ ] 实现 `GetTimelineItemsUseCase` (核心：混合流的分页获取).
+### Phase 2: 领域层与核心业务逻辑 (Domain & Business Logic) 🚧 [进行中 - 33%]
+**目标**：剥离 UI 与 数据，定义 App "能做什么"。纯 Kotlin 代码，不依赖 Android UI。
+- [x] **2.1 笔记核心逻辑**
+    - [x] 实现 `CreateNoteUseCase` (处理创建时间、默认状态、输入校验).
+    - [x] 实现 `GetTimelineItemsUseCase` (核心：混合流的分页获取、Flow 观察).
 - [ ] **2.2 待办核心逻辑**
     - [ ] 实现 `CreateTodoUseCase`.
     - [ ] 实现 `ToggleTodoStatusUseCase` (完成/取消完成).

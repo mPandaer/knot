@@ -100,6 +100,18 @@ We follow a strict **Test-Driven Development (TDD)** workflow to ensure code qua
 - **Pull Requests**: Required for all changes, must pass CI checks
 - **Code Review**: At least one approval required before merge
 
+### OpenSpec Integration Workflow
+- **Post-Apply Checklist**: After applying any OpenSpec change, you MUST update `openspec/roadmap.md`
+  - Check if the completed change satisfies any roadmap items
+  - Mark completed items as `[x]` (checkbox state only)
+  - NEVER modify roadmap structure, phase names, or item descriptions
+  - Only toggle checkbox states: `- [ ]` → `- [x]`
+- **Mapping Strategy**:
+  - Read the change's `proposal.md` to understand what was built
+  - Cross-reference with `roadmap.md` phase items
+  - Update checkboxes for items that are now fully implemented
+  - If uncertain about whether an item is complete, leave it unchecked
+
 ## Domain Context
 
 ### Core Concepts
