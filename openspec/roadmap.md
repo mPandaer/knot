@@ -18,10 +18,10 @@
 - [x] **2.1 笔记核心逻辑**
     - [x] 实现 `CreateNoteUseCase` (处理创建时间、默认状态、输入校验).
     - [x] 实现 `GetTimelineItemsUseCase` (核心：混合流的分页获取、Flow 观察).
-- [ ] **2.2 待办核心逻辑**
-    - [ ] 实现 `CreateTodoUseCase`.
-    - [ ] 实现 `ToggleTodoStatusUseCase` (完成/取消完成).
-    - [ ] 实现 `UpdateTodoReminderUseCase` (仅更新数据，尚未触发系统闹钟).
+- [x] **2.2 待办核心逻辑**
+    - [x] 实现 `CreateTodoUseCase`.
+    - [x] 实现 `ToggleTodoStatusUseCase` (完成/取消完成).
+    - [x] 实现 `UpdateTodoReminderUseCase` (仅更新数据，尚未触发系统闹钟).
 - [ ] **2.3 标签逻辑**
     - [ ] 实现 `CreateTagUseCase` 和 `UpdateTagColorUseCase`.
 
