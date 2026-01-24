@@ -10,7 +10,8 @@ import com.pandaer.knot.domain.repository.NoteRepository
  * Validates input and persists the todo to the repository.
  */
 class CreateTodoUseCase(
-    private val noteRepository: NoteRepository
+    private val noteRepository: NoteRepository,
+    private val createTagUseCase: CreateTagUseCase
 ) {
     /**
      * Creates a new todo with the given content and optional parameters.
@@ -30,6 +31,11 @@ class CreateTodoUseCase(
         // Validate reminder time if provided
         remindedAt?.let {
             require(it > System.currentTimeMillis()) { "Reminder time must be in the future" }
+        }
+
+        // Ensure all tags exist before creating the todo
+        tags.forEach { tagName ->
+            createTagUseCase(tagName)
         }
 
         val todoItem = NoteItem(
