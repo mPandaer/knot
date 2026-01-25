@@ -3,12 +3,13 @@ package com.pandaer.knot.domain.usecase
 import com.pandaer.knot.domain.model.ItemStatus
 import com.pandaer.knot.domain.model.ItemType
 import com.pandaer.knot.domain.repository.NoteRepository
+import javax.inject.Inject
 
 /**
  * Use case for toggling the completion status of a Todo item.
  * Switches between ACTIVE and DONE states.
  */
-class ToggleTodoStatusUseCase(
+class ToggleTodoStatusUseCase @Inject constructor(
     private val noteRepository: NoteRepository
 ) {
     /**

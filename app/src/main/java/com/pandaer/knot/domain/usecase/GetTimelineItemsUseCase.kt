@@ -4,6 +4,7 @@ import com.pandaer.knot.domain.model.NoteItem
 import com.pandaer.knot.domain.repository.NoteRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 /**
  * Use case for retrieving timeline items with pagination support.
@@ -12,7 +13,7 @@ import kotlinx.coroutines.flow.map
  * This implements the "mixed stream pagination" requirement from the roadmap,
  * ensuring 60fps scrolling with 1000+ items as specified in project constraints.
  */
-class GetTimelineItemsUseCase(
+class GetTimelineItemsUseCase @Inject constructor(
     private val noteRepository: NoteRepository
 ) {
     /**

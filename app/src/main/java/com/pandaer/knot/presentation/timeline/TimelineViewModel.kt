@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.pandaer.knot.domain.repository.NoteRepository
 import com.pandaer.knot.domain.usecase.GetTimelineItemsUseCase
 import com.pandaer.knot.domain.usecase.ToggleTodoStatusUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * ViewModel for the timeline feed.
@@ -18,7 +20,8 @@ import kotlinx.coroutines.launch
  * Uses GetTimelineItemsUseCase for pagination support and data access.
  * For v1, observes all items via repository flow - pagination to be implemented in future phases.
  */
-class TimelineViewModel(
+@HiltViewModel
+class TimelineViewModel @Inject constructor(
     private val getTimelineItemsUseCase: GetTimelineItemsUseCase,
     noteRepository: NoteRepository,
     private val toggleTodoStatusUseCase: ToggleTodoStatusUseCase

@@ -5,10 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.pandaer.knot.domain.model.ItemType
 import com.pandaer.knot.domain.usecase.CreateNoteUseCase
 import com.pandaer.knot.domain.usecase.CreateTodoUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * ViewModel for the bottom input bar.
@@ -25,7 +27,8 @@ import kotlinx.coroutines.launch
  * - Add onSetReminder(timestamp: Long?) method
  * - Pass remindedAt to CreateTodoUseCase
  */
-class InputViewModel(
+@HiltViewModel
+class InputViewModel @Inject constructor(
     private val createNoteUseCase: CreateNoteUseCase,
     private val createTodoUseCase: CreateTodoUseCase
 ) : ViewModel() {

@@ -4,12 +4,13 @@ import com.pandaer.knot.domain.model.ItemStatus
 import com.pandaer.knot.domain.model.ItemType
 import com.pandaer.knot.domain.model.NoteItem
 import com.pandaer.knot.domain.repository.NoteRepository
+import javax.inject.Inject
 
 /**
  * Use case for creating a new note item.
  * Validates input and persists the note to the repository.
  */
-class CreateNoteUseCase(
+class CreateNoteUseCase @Inject constructor(
     private val noteRepository: NoteRepository,
     private val createTagUseCase: CreateTagUseCase
 ) {

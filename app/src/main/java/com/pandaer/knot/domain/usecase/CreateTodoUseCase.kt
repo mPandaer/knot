@@ -4,12 +4,13 @@ import com.pandaer.knot.domain.model.ItemStatus
 import com.pandaer.knot.domain.model.ItemType
 import com.pandaer.knot.domain.model.NoteItem
 import com.pandaer.knot.domain.repository.NoteRepository
+import javax.inject.Inject
 
 /**
  * Use case for creating a new Todo item.
  * Validates input and persists the todo to the repository.
  */
-class CreateTodoUseCase(
+class CreateTodoUseCase @Inject constructor(
     private val noteRepository: NoteRepository,
     private val createTagUseCase: CreateTagUseCase
 ) {

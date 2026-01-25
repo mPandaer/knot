@@ -3,12 +3,13 @@ package com.pandaer.knot.domain.usecase
 import com.pandaer.knot.domain.model.Tag
 import com.pandaer.knot.domain.model.TagPalette
 import com.pandaer.knot.domain.repository.TagRepository
+import javax.inject.Inject
 
 /**
  * Use case for creating tags with automatic color assignment.
  * Ensures idempotency - if a tag with the same name exists, it returns the existing tag.
  */
-class CreateTagUseCase(
+class CreateTagUseCase @Inject constructor(
     private val tagRepository: TagRepository
 ) {
     /**
