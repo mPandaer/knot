@@ -11,9 +11,11 @@ import kotlinx.coroutines.flow.map
  */
 class FakeTagRepository : TagRepository {
 
+    val insertedTags = mutableListOf<Tag>()
     private val tags = MutableStateFlow<List<Tag>>(emptyList())
 
     override suspend fun insert(tag: Tag) {
+        insertedTags.add(tag)
         tags.value = tags.value + tag
     }
 
@@ -51,18 +53,24 @@ class FakeTagRepository : TagRepository {
     }
 
     override suspend fun incrementUsageCount(name: String) {
-        val tag = getByName(name) ?: return
-        update(tag.copy(usageCount = tag.usageCount + 1))
+        val tag = getByName(name)
+        if (tag != null) {
+            update(tag.copy(usageCount = tag.usageCount + 1))
+        }
     }
 
     override suspend fun decrementUsageCount(name: String) {
-        val tag = getByName(name) ?: return
-        update(tag.copy(usageCount = maxOf(0, tag.usageCount - 1)))
+        val tag = getByName(name)
+        if (tag != null) {
+            update(tag.copy(usageCount = maxOf(0, tag.usageCount - 1)))
+        }
     }
 
     override suspend fun updateColor(name: String, color: String) {
-        val tag = getByName(name) ?: return
-        update(tag.copy(color = color))
+        val tag = getByName(name)
+        if (tag != null) {
+            update(tag.copy(color = color))
+        }
     }
 
     override suspend fun getCount(): Int = tags.value.size

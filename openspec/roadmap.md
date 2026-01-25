@@ -1,6 +1,6 @@
 # Roadmap & Development Plan
 
-### Phase 1: 基础架构与数据层 (Foundation & Data) ✅
+### Phase 1: 基础架构与数据层 (Foundation & Data)
 **目标**：构建稳固的地基，确保数据能持久化存储，依赖注入框架就位。
 - [x] **1.1 项目基建**
     - [x] 引入 Room, Hilt, Navigation 等核心依赖。
@@ -13,7 +13,7 @@
     - [x] 实现 `NoteRepository` & `TagRepository`.
     - [x] 完成 Entity 到 Domain Model 的映射 (Mappers).
 
-### Phase 2: 领域层与核心业务逻辑 (Domain & Business Logic) 🚧 [进行中 - 33%]
+### Phase 2: 领域层与核心业务逻辑 (Domain & Business Logic) 
 **目标**：剥离 UI 与 数据，定义 App "能做什么"。纯 Kotlin 代码，不依赖 Android UI。
 - [x] **2.1 笔记核心逻辑**
     - [x] 实现 `CreateNoteUseCase` (处理创建时间、默认状态、输入校验).
@@ -27,9 +27,9 @@
 
 ### Phase 3: 界面原型与核心交互 (UI Prototype & Core Interaction)
 **目标**：实现“输入优先”的核心体验，让 App 可运行、可交互。
-- [ ] **3.1 状态管理 (ViewModel)**
-    - [ ] 创建 `InputViewModel` (处理输入框状态、类型切换).
-    - [ ] 创建 `TimelineViewModel` (加载数据列表、处理分页状态).
+- [x] **3.1 状态管理 (ViewModel)**
+    - [x] 创建 `InputViewModel` (处理输入框状态、类型切换).
+    - [x] 创建 `TimelineViewModel` (加载数据列表、处理分页状态).
 - [ ] **3.2 核心 UI 组件**
     - [ ] 实现 `InputBar` (底部输入栏，支持文本和类型切换).
     - [ ] 实现 `TimelineScreen` (使用 LazyColumn 显示列表).

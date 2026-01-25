@@ -15,13 +15,15 @@ class CreateNoteUseCaseTest {
 
     private lateinit var noteRepository: FakeNoteRepository
     private lateinit var tagRepository: FakeTagRepository
+    private lateinit var createTagUseCase: CreateTagUseCase
     private lateinit var createNoteUseCase: CreateNoteUseCase
 
     @Before
     fun setup() {
         noteRepository = FakeNoteRepository()
         tagRepository = FakeTagRepository()
-        createNoteUseCase = CreateNoteUseCase(noteRepository, CreateTagUseCase(tagRepository))
+        createTagUseCase = CreateTagUseCase(tagRepository)
+        createNoteUseCase = CreateNoteUseCase(noteRepository, createTagUseCase)
     }
 
     @Test(expected = IllegalArgumentException::class)
