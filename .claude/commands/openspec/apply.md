@@ -16,13 +16,7 @@ Track these steps as TODOs and complete them one by one.
 2. Work through tasks sequentially, keeping edits minimal and focused on the requested change.
 3. Confirm completion before updating statuses—make sure every item in `tasks.md` is finished.
 4. Update the checklist after all work is done so each task is marked `- [x]` and reflects reality.
-5. **CRITICAL**: Update `openspec/roadmap.md` by checking off completed items
-   - Read `proposal.md` to understand what was implemented
-   - Cross-reference with roadmap items to find matches
-   - Toggle checkbox states ONLY: `- [ ]` → `- [x]`
-   - NEVER modify roadmap structure, phase names, or descriptions
-   - If uncertain whether an item is fully complete, leave it unchecked
-6. Reference `openspec list` or `openspec show <item>` when additional context is required.
+5. Reference `openspec list` or `openspec show <item>` when additional context is required.
 
 **Reference**
 - Use `openspec show <id> --json --deltas-only` if you need additional context from the proposal while implementing.
