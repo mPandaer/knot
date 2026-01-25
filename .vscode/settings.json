@@ -1,0 +1,17 @@
+{
+    "actionButtons": {
+        "defaultColor": "#90caf9", // 按钮颜色（淡蓝色）
+        "reloadButton": "🔄",      // 刷新配置的图标
+        "commands": [
+            {
+                "cwd": "${workspaceFolder}", // 在项目根目录执行
+                "name": "🚀 Run App",       // 按钮上显示的文字
+                "color": "#4CAF50",         // 按钮颜色（绿色）
+                "singleInstance": true,     // 避免重复运行
+                // 核心魔法：这里用 && 符号把安装和启动命令连起来了
+                "command": "./gradlew installDebug && adb shell monkey -p com.pandaer.knot -c android.intent.category.LAUNCHER 1" 
+            }
+        ]
+    },
+    "java.configuration.updateBuildConfiguration": "interactive"
+}

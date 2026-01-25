@@ -1,5 +1,6 @@
 package com.pandaer.knot.domain.usecase
 
+import com.pandaer.knot.domain.model.Tag
 import com.pandaer.knot.domain.model.TagPalette
 import com.pandaer.knot.domain.repository.TagRepository
 
