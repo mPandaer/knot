@@ -14,12 +14,14 @@ import org.junit.Test
 class CreateNoteUseCaseTest {
 
     private lateinit var noteRepository: FakeNoteRepository
+    private lateinit var tagRepository: FakeTagRepository
     private lateinit var createNoteUseCase: CreateNoteUseCase
 
     @Before
     fun setup() {
         noteRepository = FakeNoteRepository()
-        createNoteUseCase = CreateNoteUseCase(noteRepository)
+        tagRepository = FakeTagRepository()
+        createNoteUseCase = CreateNoteUseCase(noteRepository, CreateTagUseCase(tagRepository))
     }
 
     @Test(expected = IllegalArgumentException::class)

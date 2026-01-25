@@ -85,7 +85,3 @@ source of truth for development.
 
 You can now proceed with implementation following the tasks.md checklist, or use /openspec:apply when ready to start
 coding!
-
-
-
-ln -s /mnt/c/Users/pandaer/AppData/Local/Android/Sdk/platform-tools/adb.exe adb

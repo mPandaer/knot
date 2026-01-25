@@ -1,6 +1,6 @@
 # Roadmap & Development Plan
 
-### Phase 1: 基础架构与数据层 (Foundation & Data) ✅ [已完成大部分]
+### Phase 1: 基础架构与数据层 (Foundation & Data) ✅
 **目标**：构建稳固的地基，确保数据能持久化存储，依赖注入框架就位。
 - [x] **1.1 项目基建**
     - [x] 引入 Room, Hilt, Navigation 等核心依赖。
