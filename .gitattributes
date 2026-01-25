@@ -1,0 +1,2 @@
+# 强制所有文本文件在检出时转换为 LF (或者你习惯的 CRLF，但 Android/Linux 社区推荐 LF)
+* text=auto eol=lf
