@@ -10,7 +10,8 @@ import com.pandaer.knot.domain.repository.NoteRepository
  * Validates input and persists the note to the repository.
  */
 class CreateNoteUseCase(
-    private val noteRepository: NoteRepository
+    private val noteRepository: NoteRepository,
+    private val createTagUseCase: CreateTagUseCase
 ) {
     /**
      * Creates a new note with the given content and optional tags.
@@ -21,6 +22,11 @@ class CreateNoteUseCase(
      */
     suspend operator fun invoke(content: String, tags: List<String> = emptyList()) {
         require(content.isNotBlank()) { "Note content cannot be empty or blank" }
+
+        // Ensure all tags exist before creating the note
+        tags.forEach { tagName ->
+            createTagUseCase(tagName)
+        }
 
         val noteItem = NoteItem(
             content = content,

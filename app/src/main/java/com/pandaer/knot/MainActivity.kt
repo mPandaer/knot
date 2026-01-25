@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
             KnotTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "WSL2! My Config Happy Path",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

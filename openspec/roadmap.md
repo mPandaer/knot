@@ -22,8 +22,8 @@
     - [x] 实现 `CreateTodoUseCase`.
     - [x] 实现 `ToggleTodoStatusUseCase` (完成/取消完成).
     - [x] 实现 `UpdateTodoReminderUseCase` (仅更新数据，尚未触发系统闹钟).
-- [ ] **2.3 标签逻辑**
-    - [ ] 实现 `CreateTagUseCase` 和 `UpdateTagColorUseCase`.
+- [x] **2.3 标签逻辑**
+    - [x] 实现 `CreateTagUseCase` 和 `UpdateTagColorUseCase`.
 
 ### Phase 3: 界面原型与核心交互 (UI Prototype & Core Interaction)
 **目标**：实现“输入优先”的核心体验，让 App 可运行、可交互。

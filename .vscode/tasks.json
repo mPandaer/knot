@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Android App", // 任务名字
+            "type": "shell",
+            "dependsOn": ["installDebug"], // 关键点：先执行安装任务
+            // 核心魔法：安装完后，使用 monkey 命令自动找到并启动 App 的主页
+            "command": "adb shell monkey -p com.pandaer.knot -c android.intent.category.LAUNCHER 1",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            // 这是原本的安装任务，被上面的任务调用
+            "label": "installDebug",
+            "type": "shell",
+            "command": "./gradlew installDebug",
+            "group": "build"
+        }
+    ]
+}
